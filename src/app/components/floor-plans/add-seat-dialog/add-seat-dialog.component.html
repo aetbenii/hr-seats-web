@@ -1,0 +1,13 @@
+<h1 mat-dialog-title>Add Seat</h1>
+<form (ngSubmit)="seatNumber && dialogRef.close(seatNumber)">
+  <div mat-dialog-content style="padding-bottom: 0;">
+    <mat-form-field appearance="fill" style="width:100%;">
+      <mat-label>Seat Number</mat-label>
+      <input matInput name="seatNumber" [(ngModel)]="seatNumber" placeholder="Ex. 101-01" required cdkFocusInitial>
+    </mat-form-field>
+  </div>
+  <div mat-dialog-actions align="end">
+    <button mat-button type="button" mat-dialog-close>Abbrechen</button>
+    <button mat-raised-button color="primary" type="submit" [disabled]="!seatNumber">Create</button>
+  </div>
+</form>

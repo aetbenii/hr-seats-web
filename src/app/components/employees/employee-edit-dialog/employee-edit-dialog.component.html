@@ -1,0 +1,97 @@
+<div class="dialog-container">
+  <div class="dialog-header">
+    <h2>{{employee.name}} {{employee.surname}}</h2>
+    <button mat-icon-button (click)="close()">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+
+  <div class="dialog-content">
+    @if (loading) {
+        <div class="loading-container">
+            <mat-spinner diameter="40"></mat-spinner>
+        </div>
+    }
+
+    @if (error) {
+        <div class="error-message">
+            <mat-icon>error</mat-icon>
+            <p>{{error}}</p>
+        </div>
+    }
+
+    @if (!loading) {
+        <form [formGroup]="employeeForm" class="employee-details">
+
+            <mat-form-field>
+                <mat-label>Name</mat-label>
+                <input
+                    matInput
+                    formControlName="name"
+                    name="name">
+                <mat-error *ngIf="employeeForm.get('name')?.hasError('required')">
+                    Name is required
+                </mat-error>
+            </mat-form-field>
+
+            <mat-form-field>
+                <mat-label>Surname</mat-label>
+                <input
+                    matInput
+                    formControlName="surname"
+                    name="surname">
+                <mat-error *ngIf="employeeForm.get('surname')?.hasError('required')">
+                    Surname is required
+                </mat-error>
+            </mat-form-field>
+
+            <mat-form-field>
+                <mat-label>Occupation</mat-label>
+                <input
+                    matInput
+                    formControlName="occupation"
+                    name="occupation">
+                <mat-error *ngIf="employeeForm.get('occupation')?.hasError('required')">
+                    Occupation is required
+                </mat-error>
+            </mat-form-field>
+
+            <mat-form-field>
+                <mat-label>Email</mat-label>
+                <input
+                    matInput
+                    formControlName="email"
+                    name="email"
+                    type="email">
+                <mat-error *ngIf="employeeForm.get('email')?.hasError('required')">
+                    Email is required
+                </mat-error>
+                <mat-error *ngIf="employeeForm.get('email')?.hasError('email')">
+                    Please enter a valid email
+                </mat-error>
+            </mat-form-field>
+
+            <div class="checkbox-container">
+                <mat-checkbox formControlName="trainee">Trainee</mat-checkbox>
+                <mat-checkbox formControlName="external">External</mat-checkbox>
+            </div>
+
+        </form>
+
+        <div class="dialog-actions">
+            <div class="delete-button">
+                <button mat-raised-button color="accent" (click)="deleteEmployee()">
+                    <mat-icon>delete</mat-icon>
+                    Delete Employee
+                </button>
+            </div>
+            <div class="save-button">
+                <button mat-raised-button color="primary" (click)="save()">
+                    <mat-icon>save</mat-icon>
+                    Save Changes
+                </button>
+            </div>
+        </div>
+
+    }
+</div>

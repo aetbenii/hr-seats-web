@@ -1,0 +1,75 @@
+:host {
+  display: block;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-right: 3rem;
+
+  .brand-text {
+    font-size: 1.2rem;
+    font-weight: 500;
+  }
+}
+
+mat-toolbar {
+  padding: 0 1rem;
+  display: flex;
+  align-items: center;
+}
+
+.spacer {
+  flex: 1 1 auto;
+}
+
+.auth-section {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+
+  .debug-btn {
+    color: white;
+  }
+
+  .user-info {
+    display: flex;
+    align-items: center;
+    color: white;
+    font-weight: 500;
+    margin-right: 1rem;
+
+    .admin-icon {
+      margin-left: 0.5rem;
+      color: #ffd700;
+      font-size: 20px;
+    }
+  }
+
+  .logout-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    
+    mat-icon {
+      font-size: 18px;
+    }
+  }
+}
+
+nav {
+  background-color: white;
+
+  ::ng-deep {
+    .mdc-tab-indicator__content--underline {
+      border-color: #1976d2;
+    }
+
+    .mat-mdc-tab-link {
+      &.mdc-tab--active {
+        color: #1976d2;
+      }
+    }
+  }
+}

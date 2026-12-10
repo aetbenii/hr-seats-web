@@ -1,0 +1,120 @@
+<div class="floor-plans-container">
+
+  <mat-card class="floor-selector">
+    <div class="selector-content">
+      <mat-form-field subscriptSizing="dynamic">
+        <mat-label>Select Floor</mat-label>
+        <mat-select [formControl]="selectedFloorControl">
+          @for (floor of floors(); track floor.id) {
+            <mat-option [value]="floor.id">
+              {{floor.name}}
+            </mat-option>
+          }
+        </mat-select>
+        <mat-icon matSuffix>apartment</mat-icon>
+      </mat-form-field>
+
+      @if (isAdmin() && selectedFloor()) {
+        <button mat-raised-button color="primary" 
+                [routerLink]="['/edit-map', selectedFloor()?.id]"
+                class="edit-floor-button">
+          <mat-icon>edit_location</mat-icon>
+          Edit Floor
+        </button>
+      }
+    </div>
+  </mat-card>
+
+  <div class="floor-content">
+    @if (loading) {
+      <div class="loading-container">
+        <mat-spinner diameter="40"></mat-spinner>
+      </div>
+    }
+
+    @if (!loading && selectedFloor()) {
+      <div class="rooms-grid">
+        @for (room of selectedFloor()?.rooms; track room.id) {
+          <mat-card class="room-card">
+            <mat-card-content>
+              <div class="room-header">
+                <div class="room-info">
+                  <div class="name-container">
+                    <h3>{{room.name}}</h3>
+                    @if (isAdmin()) {
+                      <button type="button" (click)="onEditRoomDetailsClick(room)" class="details-icon-button" matTooltip="Edit room details">
+                        <mat-icon>info</mat-icon>
+                      </button>
+                    }
+                  </div>
+                  <p class="room-number">Room {{room.roomNumber}}</p>
+                </div>
+              </div>
+              <div class="employees-list">
+                @for (seat of room.seats; track seat.id) {
+                  <div class="seat-info">
+                    <div class="seat-number">{{seat.seatNumber}}</div>
+                    <div [class.occupied]="seat.occupied" class="employee-info">
+                      @if (seat.employees) {
+                        @for (employee of seat.employees; track employee.id) {
+                          <span class="employee-name" [ngClass]="getEmployeeClass(employee)" tabindex="0" role="button"
+                            [attr.aria-label]="'Manage seat assignment for ' + employee.surname + ' ' + employee.name"
+                            (click)="onEmployeeClick($event, employee.id, employee.name + ' ' + employee.surname, seat.id)"
+                            (keydown.enter)="onEmployeeClick($event, employee.id, employee.name + ' ' + employee.surname, seat.id)"
+                            (keydown.space)="onEmployeeClick($event, employee.id, employee.name + ' ' + employee.surname, seat.id); $event.preventDefault()">
+                            {{employee.surname}} {{employee.name}}
+                            <br>
+                          </span>
+                        }
+                      }
+                      @if (seat?.employeeIds?.length === 0) {
+                        <div class="vacant">
+                          <span>
+                            Vacant
+                          </span>
+                          @if (isAdmin()) {
+                            <button type="button" 
+                                    (click)="onDeleteClick($event, seat.id, seat.seatNumber)" 
+                                    class="icon-button"
+                                    [attr.aria-label]="'Delete seat ' + seat.seatNumber">
+                              <mat-icon>
+                                delete
+                              </mat-icon>
+                            </button>
+                          }
+                        </div>
+                      }
+                    </div>
+                  </div>
+                }
+                @if (isAdmin()) {
+                  <button type="button" 
+                          class="seat-info add-seat" 
+                          (click)="onAddClick(room.id)"
+                          [attr.aria-label]="'Add seat to room ' + room.roomNumber">
+                    <mat-icon>
+                      add
+                    </mat-icon>
+                    <span>
+                      Add Seat
+                    </span>
+                  </button>
+                }
+              </div>
+            </mat-card-content>
+          </mat-card>
+        }
+        @if (isAdmin()) {
+          <mat-card class="room-card add-room-card" (click)="onCreateRoomClick()" tabindex="0" (keydown.enter)="onCreateRoomClick()" (keydown.space)="onCreateRoomClick()">
+            <mat-card-content>
+              <div class="add-room-content">
+                <mat-icon>add_circle_outline</mat-icon>
+                <span>Add Room</span>
+              </div>
+            </mat-card-content>
+          </mat-card>
+        }
+      </div>
+    }
+  </div>
+</div>

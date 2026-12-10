@@ -1,0 +1,65 @@
+<div class="dialog-container">
+  <div class="dialog-header">
+    <h2>Create New Employee</h2>
+    <button mat-icon-button (click)="close()">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+
+  <div class="dialog-content">
+    @if (loading) {
+        <div class="loading-container">
+            <mat-spinner diameter="40"></mat-spinner>
+        </div>
+    }
+
+    @if (error) {
+        <div class="error-message">
+            <mat-icon>error</mat-icon>
+            <p>{{error}}</p>
+        </div>
+    }
+
+    @if (!loading) {
+        <form [formGroup]="employeeForm" class="employee-details">
+
+            <mat-form-field>
+                <mat-label>Name</mat-label>
+                <input matInput formControlName="name" name="name">
+                <mat-error *ngIf="employeeForm.get('name')?.hasError('required')">Name is required</mat-error>
+            </mat-form-field>
+
+            <mat-form-field>
+                <mat-label>Surname</mat-label>
+                <input matInput formControlName="surname" name="surname">
+                <mat-error *ngIf="employeeForm.get('surname')?.hasError('required')">Surname is required</mat-error>
+            </mat-form-field>
+
+            <mat-form-field>
+                <mat-label>Occupation</mat-label>
+                <input matInput formControlName="occupation" name="occupation">
+                <mat-error *ngIf="employeeForm.get('occupation')?.hasError('required')">Occupation is required</mat-error>
+            </mat-form-field>
+
+            <mat-form-field>
+                <mat-label>Email</mat-label>
+                <input matInput formControlName="email" name="email" type="email">
+                <mat-error *ngIf="employeeForm.get('email')?.hasError('required')">Email is required</mat-error>
+                <mat-error *ngIf="employeeForm.get('email')?.hasError('email')">Invalid email</mat-error>
+            </mat-form-field>
+
+            <mat-checkbox formControlName="trainee">Is Trainee</mat-checkbox>
+            <mat-checkbox formControlName="external">External</mat-checkbox>
+
+        </form>
+
+        <div class="dialog-actions">
+            <button mat-button (click)="close()">Cancel</button>
+            <button mat-raised-button color="primary" (click)="create()" [disabled]="employeeForm.invalid">
+                <mat-icon>add</mat-icon>
+                Create
+            </button>
+        </div>
+    }
+  </div>
+</div>

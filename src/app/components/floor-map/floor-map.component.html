@@ -1,0 +1,45 @@
+<div class="floor-map-container">
+
+  <mat-card class="floor-selector">
+    <mat-form-field subscriptSizing="dynamic">
+      <mat-label>Select Floor</mat-label>
+      <mat-select [formControl]="selectedFloorControl">
+        @for (floor of floors(); track floor.id) {
+          <mat-option [value]="floor.id">
+            {{floor.name}}
+          </mat-option>
+        }
+      </mat-select>
+      <mat-icon matSuffix>apartment</mat-icon>
+    </mat-form-field>
+    <mat-form-field subscriptSizing="dynamic">
+      <mat-label>Search by name or occupation</mat-label>
+      <input matInput
+        #searchInput
+        [formControl]="searchControl"
+        [matAutocomplete]="auto"
+        placeholder="Type to search...">
+      <mat-icon matSuffix>search</mat-icon>
+      <mat-autocomplete 
+        #auto="matAutocomplete" 
+        [displayWith]="displayFn" 
+        [autoActiveFirstOption]="true"
+        (optionSelected)="onEmployeeSelected($event)">
+        @for (option of filteredNames | async; track option.id) {
+          <mat-option [value]="option">
+            {{option.name}} {{option.surname}} @if (option.floorName) {<span>- {{option.floorName}}</span>}
+          </mat-option>
+        }
+      </mat-autocomplete>
+    </mat-form-field>
+  </mat-card>
+  <div class="canvas-container" #canvasContainer>
+    <!-- Loading spinner -->
+    @if (loading()) {
+      <div class="loading-container">
+        <mat-spinner diameter="50"></mat-spinner>
+        <p>Loading floor plan...</p>
+      </div>
+    }
+  </div>
+</div>

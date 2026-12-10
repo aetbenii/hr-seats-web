@@ -1,0 +1,71 @@
+<div class="dialog-container">
+  <div class="dialog-header">
+    <h2>Reserved Seats for {{employee.name}} {{employee.surname}}</h2>
+    <button mat-icon-button (click)="close()">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+
+  <div class="dialog-content">
+    @if (loading) {
+      <div class="loading-container">
+        <mat-spinner diameter="40"></mat-spinner>
+      </div>
+    }
+
+    @if (error) {
+      <div class="error-message">
+        <mat-icon>error</mat-icon>
+        <p>{{error}}</p>
+      </div>
+    }
+
+    @if (!loading && !error && seats.length === 0) {
+      <div class="no-seats">
+        <mat-icon>info</mat-icon>
+        <p>No seats reserved</p>
+      </div>
+    }
+
+    @if (!loading && !error && seats.length > 0) {
+      <div class="seats-list">
+        @for (seat of seats; track seat.id) {
+          <div class="seat-item">
+            <div class="seat-location">
+              <div class="location-header">
+                <mat-icon>apartment</mat-icon>
+                <span class="floor-name">{{seat.floorName}}</span>
+              </div>
+              <div class="location-details">
+                <div class="room-info">
+                  <mat-icon>meeting_room</mat-icon>
+                  <span>{{seat.roomName}}</span>
+                </div>
+                <div class="seat-info">
+                  <mat-icon>event_seat</mat-icon>
+                  <span>{{seat.seatNumber}}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+    }
+
+    @if (!loading && !error) {
+      <div class="dialog-actions">
+        @if (isAdmin()) {
+          <button mat-raised-button color="accent" (click)="openEditDialog()">
+            <mat-icon>edit</mat-icon>
+            Edit Employee
+          </button>
+
+          <button mat-raised-button color="primary" (click)="reserveSeat()" [disabled]="hasReservedSeats()">
+            <mat-icon>add</mat-icon>
+            Reserve Seat
+          </button>
+        }
+      </div>
+    }
+  </div>
+</div>

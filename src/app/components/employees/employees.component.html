@@ -1,0 +1,69 @@
+<div class="employees-container">
+  <mat-card class="search-container">
+    <mat-form-field subscriptSizing="dynamic">
+      <mat-label>Search by name or occupation</mat-label>
+      <input matInput
+        #searchInput
+        [formControl]="searchControl"
+        placeholder="Type to search...">
+      <mat-icon matSuffix>search</mat-icon>
+    </mat-form-field>
+
+    <button mat-raised-button color="primary" (click)="openCreateDialog()">
+      <mat-icon>add</mat-icon>
+      Add Employee
+    </button>
+  </mat-card>
+
+  <div class="employees-grid" #employeesGrid (scroll)="onScroll($event)">
+    @for (employee of employees; track employee.id) {
+      <mat-card class="employee-card" [class.trainee-card]="employee.trainee" [class.external-card]="employee.external" (click)="openSeatsDialog(employee)">
+        <mat-card-content>
+          <div class="employee-content">
+            <div class="employee-info">
+              <div class="employee-header">
+                <h3>{{employee.surname}} {{employee.name}}</h3>
+                @if (employee.trainee) {
+                  <span class="trainee-badge">Trainee</span>
+                }
+                @if (employee.external) {
+                  <span class="external-badge">External</span>
+                }
+              </div>
+              <p class="occupation">{{employee.occupation}}</p>
+              <div class="employee-details">
+                @if (employee.email) {
+                  <p class="email">
+                    <mat-icon class="detail-icon">email</mat-icon>
+                    <span>{{employee.email}}</span>
+                  </p>
+                }
+              </div>
+            </div>
+            <div class="employee-details-icons">
+              <mat-icon class="employee-icon">person</mat-icon>
+               @if (employee.seatIds) {
+                  <p>
+                    @if (employee.seatIds.length > 0) {
+                      <mat-icon class="detail-icon" style="color: green; padding-left: 0.65em;">chair</mat-icon>
+                      <!-- <span>{{employee.seatIds.length}}</span> -->
+                    } @else {
+                      <mat-icon class="detail-icon" style="color: rgb(194, 0, 0); padding-left: 0.65em;">chair</mat-icon>
+                      <!-- <span style="color: rgb(196, 0, 0);">No Seat</span> -->
+                    }
+                  </p>
+                }
+            </div>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    }
+
+    @if (error) {
+      <div class="error-message">
+        <mat-icon color="warn">error</mat-icon>
+        <p>{{error}}</p>
+      </div>
+    }
+  </div>
+</div>

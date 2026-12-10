@@ -1,0 +1,17 @@
+.angular
+dist
+node_modules
+coverage
+test-results/
+playwright-report/
+
+# Playwright
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+.auth/
+
+.DS_Store
+.chrome-user-data
+
+e2e-results/

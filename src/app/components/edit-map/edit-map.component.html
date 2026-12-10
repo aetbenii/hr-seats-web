@@ -1,0 +1,17 @@
+<div class="edit-map-container">
+  <div class="button-container">
+      <button mat-raised-button color="primary"
+          [routerLink]="['/floor-plans']"
+          [queryParams]="{ floorId: floorId }"
+      >
+          Back
+      </button>
+      <button mat-raised-button color="primary"
+          (click)="onSaveClick()">
+          Save Map
+      </button>
+  </div>
+  <div class="canvas-container" #canvasContainer>
+      
+  </div>
+</div>
